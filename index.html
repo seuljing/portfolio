@@ -708,7 +708,7 @@
                             <div class="relative h-[175px]">
                                 <canvas id="chartBusanProfit" role="img" aria-label="부산 손익은 9월 686만 원 적자, 10월 79만 원 흑자이며 11월에는 운영을 종료했습니다."></canvas>
                             </div>
-                            <p class="mt-1 text-xs text-slate-600">9월 −686만 원 · 10월 +79만 원 · 11월 운영 종료</p>
+                            <p class="mt-1 text-xs text-slate-600">9월 −686만 원 · 10월 +79만 원 · <span class="rounded bg-slate-200 px-1.5 py-0.5 text-slate-600">11월 운영 종료</span></p>
                         </figure>
                         <figure class="pt-4">
                             <figcaption class="mb-1 text-sm font-bold text-slate-900">부평 · 이관 후 운영 성과</figcaption>
@@ -1439,7 +1439,7 @@
         new Chart(document.getElementById('chartBusanProfit'), {
             type: 'bar',
             data: {
-                labels: ['9월', '10월', '11월'],
+                labels: ['9월', '10월', ['11월', '운영 종료']],
                 datasets: [{ label: '손익', data: [-686, 79, null], backgroundColor: ['#be123c', '#047857'], borderRadius: 5, maxBarThickness: 44 }]
             },
             options: {
@@ -1447,7 +1447,7 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false }, tooltip: { callbacks: { label: ({ parsed }) => parsed.y + '만 원' } } },
                 scales: {
-                    x: { grid: { display: false } },
+                    x: { grid: { display: false }, ticks: { color: ({ index }) => index === 2 ? '#64748b' : '#334155' } },
                     y: { min: -800, max: 200, ticks: { stepSize: 200, callback: value => value + '만' }, grid: { color: context => context.tick.value === 0 ? '#94a3b8' : '#e2e8f0' } }
                 }
             }
