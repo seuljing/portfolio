@@ -516,11 +516,89 @@
             </div>
         </section>
 
-        <!-- Project 3: Healthcare Campaign Profitability -->
+        <!-- Project 3: Google PMax Machine Learning Control & Guide Standardization -->
         <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-8">
                 <div>
-                    <h3 class="text-2xl font-bold text-slate-900">03. 여러 지점의 헬스케어 캠페인을 흑자로 전환</h3>
+                    <h3 class="text-2xl font-bold text-slate-900">03. Google PMax 도입과 운영 가이드 정리</h3>
+                    <p class="project-summary text-slate-500 text-xs mt-1">Google 파트너와 PMax 파일럿을 진행하고 운영 가이드를 정리했습니다 (2024.03–2024.06).</p>
+                </div>
+                <span class="project-category">광고 운영</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-8">
+                <div class="space-y-5">
+                    <div>
+                        <h4 class="text-base font-bold text-slate-800 mb-2">도입 배경과 검증</h4>
+                        <p class="text-slate-600 text-sm">기존 동영상 캠페인의 CPA가 오르는 상황에서 PMax를 함께 운영하면 닿지 않던 지면을 보완하고 전환 데이터를 더해 전체 성과를 높일 수 있다고 봤습니다. Google 파트너와 파일럿 A/B 테스트를 설계해 이 가설을 확인했습니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-base font-bold text-rose-700 mb-2">자동 생성 소재와 심의 리스크 관리</h4>
+                        <ul class="list-disc list-inside text-slate-700 text-sm space-y-2">
+                            <li><strong>자동 생성 소재와 최종 URL 확장 해제:</strong> Google 지원팀과 확인한 뒤 두 기능을 껐습니다. 캠페인 문구나 심의필 번호가 섞이거나, 가로형 영상이 잘려 심의필 번호가 누락되는 일을 막기 위해서입니다.</li>
+                            <li><strong>학습 기간과 예산 관리:</strong> 최소 2주 동안 학습 데이터를 쌓았습니다. 초기 일 예산이 최대 3배까지 급증하지 않도록 낮은 예산에서 시작해 단계적으로 늘렸습니다. 기존 동영상 캠페인보다 낮은 목표 CPA(tCPA)를 설정한 뒤 조금씩 높였습니다.</li>
+                            <li><strong>고객 신호와 소재 구성:</strong> 기존 고객 데이터와 검색 테마를 활용해 학습 신호를 보완했습니다. 신규 고객 입찰 옵션은 제외하고, 심의 내용을 반영한 배너 3종과 가로·세로·정방형 영상을 에셋 그룹 기준에 맞춰 정리했습니다.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="space-y-5 flex flex-col justify-between">
+                    <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 flex items-center min-h-[260px]">
+                        <canvas id="chartPmax"></canvas>
+                    </div>
+                    <div class="bg-rose-50/70 p-5 rounded-xl  space-y-1.5">
+                        <h4 class="font-bold text-slate-900 text-sm">성과와 팀 운영 기준</h4>
+                        <p class="text-sm text-slate-700">CPA 30.7% 감소, 전환 볼륨 2.1배 증가(+107.6%), 기존 동영상 대비 상호작용 2.6% 증가</p>
+                        <p class="text-xs text-slate-600">설정 절차와 주의사항을 PMax 운영 매뉴얼로 정리해 팀에 공유했습니다. 신규 매체 온보딩 표준 가이드로도 사용했습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 4: SEPARATED - TikTok Video Copy A/B Test -->
+        <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900">04. TikTok 영상 광고 문구 A/B 테스트</h3>
+                    <p class="project-summary">TikTok 영상에서 인천 거주자 대상 문구를 첫 화면 상단으로 옮겨 클릭률과 CPA 변화를 비교했습니다.</p>
+                </div>
+                <span class="project-category">문구 테스트</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="min-w-0 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <div class="relative h-[280px]">
+                        <canvas id="chartAB"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-base font-bold text-slate-800 mb-2">문제와 테스트 가설</h4>
+                        <p class="text-slate-600 text-sm">기존 소재는 치아 증상을 상단에, 인천 거주자 대상 혜택을 하단에 배치했습니다. 클릭률이 0.37%에 머물러 첫 화면에서 대상과 혜택을 바로 보여 주면 반응이 달라지는지 비교했습니다.</p>
+                    </div>
+                    <div class="bg-indigo-50/70 p-5 rounded-xl ">
+                        <h4 class="font-bold text-slate-900 mb-1 text-sm">성과</h4>
+                        <p class="text-sm text-slate-700">CTR은 0.37%에서 17.33%로 상승했습니다. CPC는 99.5% 절감됐고, <span class="text-indigo-600 font-bold text-base">최종 CPA는 56.0% 낮아졌습니다.</span> DB 유입은 기존의 2.8배로 늘었습니다.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-slate-100 pt-6">
+                <h4 class="mb-3 text-base font-bold text-slate-900">광고 첫 화면 비교</h4>
+                <div class="grid grid-cols-1 gap-4 min-[440px]:grid-cols-2">
+                    <figure class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                        <figcaption class="border-b border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900">변경 전 · 증상 문구 먼저 · CTR 0.37%</figcaption>
+                        <img src="assets/빠진치아/일러스트몇개_수정전.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="상단에 ‘흔들리는 치아, 빠진 치아 몇 개세요?’, 하단에 인천 거주자 대상 혜택을 표시한 광고" class="mx-auto block w-3/5 max-w-[192px]" />
+                    </figure>
+                    <figure class="overflow-hidden rounded-xl border border-blue-200 bg-slate-50">
+                        <figcaption class="border-b border-blue-200 bg-white px-4 py-3 text-sm font-semibold text-blue-900">변경 후 · 지역명과 혜택 먼저 · CTR 17.33%</figcaption>
+                        <img src="assets/빠진치아/일러스트몇개_수정후.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="상단에 ‘인천 거주자는 개수 제한 없이 해드려요’를 표시한 광고" class="mx-auto block w-3/5 max-w-[192px]" />
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 5: Healthcare Campaign Profitability -->
+        <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900">05. 여러 지점의 헬스케어 캠페인을 흑자로 전환</h3>
                     <p class="project-summary text-slate-500 text-xs mt-1">조직개편으로 치과 네트워크 광고를 이관받아 예산을 재배분하고, 적자 지점의 손익을 회복했습니다 (2026.07–11).</p>
                 </div>
                 <span class="project-category">손익 개선</span>
@@ -685,84 +763,6 @@
                             <p class="text-xs text-slate-600">내원율 +1.94%p</p>
                         </li>
                     </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Project 4: Google PMax Machine Learning Control & Guide Standardization -->
-        <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-8">
-                <div>
-                    <h3 class="text-2xl font-bold text-slate-900">04. Google PMax 도입과 운영 가이드 정리</h3>
-                    <p class="project-summary text-slate-500 text-xs mt-1">Google 파트너와 PMax 파일럿을 진행하고 운영 가이드를 정리했습니다 (2024.03–2024.06).</p>
-                </div>
-                <span class="project-category">광고 운영</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-8">
-                <div class="space-y-5">
-                    <div>
-                        <h4 class="text-base font-bold text-slate-800 mb-2">도입 배경과 검증</h4>
-                        <p class="text-slate-600 text-sm">기존 동영상 캠페인의 CPA가 오르는 상황에서 PMax를 함께 운영하면 닿지 않던 지면을 보완하고 전환 데이터를 더해 전체 성과를 높일 수 있다고 봤습니다. Google 파트너와 파일럿 A/B 테스트를 설계해 이 가설을 확인했습니다.</p>
-                    </div>
-                    <div>
-                        <h4 class="text-base font-bold text-rose-700 mb-2">자동 생성 소재와 심의 리스크 관리</h4>
-                        <ul class="list-disc list-inside text-slate-700 text-sm space-y-2">
-                            <li><strong>자동 생성 소재와 최종 URL 확장 해제:</strong> Google 지원팀과 확인한 뒤 두 기능을 껐습니다. 캠페인 문구나 심의필 번호가 섞이거나, 가로형 영상이 잘려 심의필 번호가 누락되는 일을 막기 위해서입니다.</li>
-                            <li><strong>학습 기간과 예산 관리:</strong> 최소 2주 동안 학습 데이터를 쌓았습니다. 초기 일 예산이 최대 3배까지 급증하지 않도록 낮은 예산에서 시작해 단계적으로 늘렸습니다. 기존 동영상 캠페인보다 낮은 목표 CPA(tCPA)를 설정한 뒤 조금씩 높였습니다.</li>
-                            <li><strong>고객 신호와 소재 구성:</strong> 기존 고객 데이터와 검색 테마를 활용해 학습 신호를 보완했습니다. 신규 고객 입찰 옵션은 제외하고, 심의 내용을 반영한 배너 3종과 가로·세로·정방형 영상을 에셋 그룹 기준에 맞춰 정리했습니다.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="space-y-5 flex flex-col justify-between">
-                    <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 flex items-center min-h-[260px]">
-                        <canvas id="chartPmax"></canvas>
-                    </div>
-                    <div class="bg-rose-50/70 p-5 rounded-xl  space-y-1.5">
-                        <h4 class="font-bold text-slate-900 text-sm">성과와 팀 운영 기준</h4>
-                        <p class="text-sm text-slate-700">CPA 30.7% 감소, 전환 볼륨 2.1배 증가(+107.6%), 기존 동영상 대비 상호작용 2.6% 증가</p>
-                        <p class="text-xs text-slate-600">설정 절차와 주의사항을 PMax 운영 매뉴얼로 정리해 팀에 공유했습니다. 신규 매체 온보딩 표준 가이드로도 사용했습니다.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Project 5: SEPARATED - TikTok Video Copy A/B Test -->
-        <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-8">
-                <div>
-                    <h3 class="text-2xl font-bold text-slate-900">05. TikTok 영상 광고 문구 A/B 테스트</h3>
-                    <p class="project-summary">TikTok 영상에서 인천 거주자 대상 문구를 첫 화면 상단으로 옮겨 클릭률과 CPA 변화를 비교했습니다.</p>
-                </div>
-                <span class="project-category">문구 테스트</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div class="min-w-0 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                    <div class="relative h-[280px]">
-                        <canvas id="chartAB"></canvas>
-                    </div>
-                </div>
-                <div class="space-y-6">
-                    <div>
-                        <h4 class="text-base font-bold text-slate-800 mb-2">문제와 테스트 가설</h4>
-                        <p class="text-slate-600 text-sm">기존 소재는 치아 증상을 상단에, 인천 거주자 대상 혜택을 하단에 배치했습니다. 클릭률이 0.37%에 머물러 첫 화면에서 대상과 혜택을 바로 보여 주면 반응이 달라지는지 비교했습니다.</p>
-                    </div>
-                    <div class="bg-indigo-50/70 p-5 rounded-xl ">
-                        <h4 class="font-bold text-slate-900 mb-1 text-sm">성과</h4>
-                        <p class="text-sm text-slate-700">CTR은 0.37%에서 17.33%로 상승했습니다. CPC는 99.5% 절감됐고, <span class="text-indigo-600 font-bold text-base">최종 CPA는 56.0% 낮아졌습니다.</span> DB 유입은 기존의 2.8배로 늘었습니다.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="mt-8 border-t border-slate-100 pt-6">
-                <h4 class="mb-3 text-base font-bold text-slate-900">광고 첫 화면 비교</h4>
-                <div class="grid grid-cols-1 gap-4 min-[440px]:grid-cols-2">
-                    <figure class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-                        <figcaption class="border-b border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900">변경 전 · 증상 문구 먼저 · CTR 0.37%</figcaption>
-                        <img src="assets/빠진치아/일러스트몇개_수정전.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="상단에 ‘흔들리는 치아, 빠진 치아 몇 개세요?’, 하단에 인천 거주자 대상 혜택을 표시한 광고" class="mx-auto block w-3/5 max-w-[192px]" />
-                    </figure>
-                    <figure class="overflow-hidden rounded-xl border border-blue-200 bg-slate-50">
-                        <figcaption class="border-b border-blue-200 bg-white px-4 py-3 text-sm font-semibold text-blue-900">변경 후 · 지역명과 혜택 먼저 · CTR 17.33%</figcaption>
-                        <img src="assets/빠진치아/일러스트몇개_수정후.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="상단에 ‘인천 거주자는 개수 제한 없이 해드려요’를 표시한 광고" class="mx-auto block w-3/5 max-w-[192px]" />
-                    </figure>
                 </div>
             </div>
         </section>
