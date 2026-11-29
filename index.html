@@ -516,36 +516,69 @@
             </div>
         </section>
 
-        <!-- Project 3: P&L Turnaround & GDN Machine Learning Control -->
+        <!-- Project 3: Healthcare Campaign Profitability -->
         <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-8">
                 <div>
                     <h3 class="text-2xl font-bold text-slate-900">03. 여러 지점의 헬스케어 캠페인을 흑자로 전환</h3>
-                    <p class="project-summary text-slate-500 text-xs mt-1">GDN 타깃팅을 조정해 여러 지점의 헬스케어 캠페인을 흑자로 전환했습니다 (2026.09–2026.10).</p>
+                    <p class="project-summary text-slate-500 text-xs mt-1">조직개편으로 치과 네트워크 광고를 이관받아 예산을 재배분하고, 적자 지점의 손익을 회복했습니다 (2026.07–11).</p>
                 </div>
                 <span class="project-category">손익 개선</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div class="space-y-6">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div class="space-y-4">
                     <div>
-                        <h4 class="text-base font-bold text-slate-800 mb-2">문제와 원인</h4>
-                        <p class="text-slate-600 text-sm">타 부서가 캠페인을 운영하던 시기에 입찰 경쟁이 과열됐습니다. GDN의 최적화 타깃팅이 노출 지면과 대상을 자동으로 넓히면서 효율이 낮은 곳에 예산이 쓰였고, 영업이익은 적자로 돌아섰습니다.</p>
+                        <h4 class="mb-2 text-base font-bold text-slate-800">7~9월 · 타 팀 운영</h4>
+                        <p class="text-sm text-slate-700">전체 수익률은 7월 29.79%에서 9월 0.24%로 떨어졌습니다. 9월에는 Facebook에서 약 1,885만 원의 적자가 발생했고, 일산과 부산도 적자로 돌아섰습니다. 조직개편 과정에서 광고주가 제 팀으로 이관됐습니다.</p>
                     </div>
                     <div>
-                        <h4 class="text-base font-bold text-emerald-700 mb-2">운영 조정</h4>
-                        <ul class="list-disc list-inside text-slate-700 text-sm space-y-2">
-                            <li><strong>최적화 타깃팅 해제:</strong> 자동 타깃과 지면 확장을 끄고, 실제 예약 가능성이 높은 고객군에 예산을 집중했습니다.</li>
-                            <li><strong>학습 기간 확보:</strong> 입찰가와 예산을 자주 바꾸지 않고 최소 2주 유지해 재학습이 반복되지 않도록 했습니다.</li>
-                            <li><strong>중단 기준과 예산 조정:</strong> 목표 CPA를 넘거나 일정 비용을 써도 전환이 없는 캠페인은 당일 중단했습니다. 적자 매체의 예산도 줄였습니다.</li>
-                        </ul>
+                        <h4 class="mb-2 text-base font-bold text-emerald-700">10~11월 · 이관 후 직접 운영</h4>
+                        <p class="text-sm text-slate-700">비용이 높거나 전환이 없는 캠페인의 집행을 줄이고 지점·매체별 손익에 맞춰 예산을 조정했습니다. GDN에서는 사전동의형 랜딩을 테스트했고, 당근에서는 심의 배너를 분리하고 수동 입찰로 전환했습니다.</p>
                     </div>
-                    <div class="bg-emerald-50/70 p-5 rounded-xl ">
-                        <h4 class="font-bold text-slate-900 mb-1 text-sm">성과</h4>
-                        <p class="text-sm text-slate-700">광고비 38.5% 절감, 전체 CPA 19.8% 감소, 영업이익률 20.98%p 개선. 적자였던 캠페인을 흑자로 전환했습니다.</p>
+                    <div class="rounded-xl bg-emerald-50/70 p-5">
+                        <h4 class="mb-1 text-sm font-bold text-slate-900">이관 전후 성과</h4>
+                        <p class="text-sm text-slate-700">월평균 광고비는 <strong>29.2% 감소</strong>했고, 전체 수익률은 <strong>17.98%에서 22.31%로 4.33%p 상승</strong>했습니다. 월평균 순수익은 이관 전의 92.8%를 유지했습니다.</p>
                     </div>
                 </div>
-                <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200/80 flex items-center min-h-[280px]">
-                    <canvas id="chartPnL"></canvas>
+                <div class="min-w-0 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <div class="relative h-[280px]">
+                        <canvas id="chartPnL" role="img" aria-label="전체 월별 수익률. 타 팀 운영 7월 29.79%, 8월 22.62%, 9월 0.24%. 이관 후 직접 운영 10월 19.54%, 11월 25.60%."></canvas>
+                    </div>
+                    <p class="mt-2 text-center text-xs text-slate-600">회색은 타 팀 운영, 파란색은 이관 후 직접 운영 기간입니다.</p>
+                </div>
+            </div>
+            <div class="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full min-w-[450px] text-left text-sm">
+                    <caption class="bg-slate-50 px-4 py-3 text-left font-bold text-slate-900">이관 전후 핵심 지표</caption>
+                    <thead class="border-y border-slate-200 bg-slate-50 text-slate-700">
+                        <tr><th scope="col" class="px-4 py-2">지표</th><th scope="col" class="px-4 py-2">7~9월</th><th scope="col" class="px-4 py-2">10~11월</th><th scope="col" class="px-4 py-2">변화</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-800">
+                        <tr><th scope="row" class="px-4 py-2">월평균 광고비</th><td class="px-4 py-2">약 2억 1,004만 원</td><td class="px-4 py-2">약 1억 4,874만 원</td><td class="px-4 py-2">−29.2%</td></tr>
+                        <tr><th scope="row" class="px-4 py-2">월평균 DB</th><td class="px-4 py-2">2,286.3건</td><td class="px-4 py-2">1,655.5건</td><td class="px-4 py-2">−27.6%</td></tr>
+                        <tr><th scope="row" class="px-4 py-2">DB당 비용(CPA)</th><td class="px-4 py-2">91,867원</td><td class="px-4 py-2">89,848원</td><td class="px-4 py-2">−2.2%</td></tr>
+                        <tr><th scope="row" class="px-4 py-2">수익률(수익 ÷ 매출)</th><td class="px-4 py-2">17.98%</td><td class="px-4 py-2">22.31%</td><td class="px-4 py-2">+4.33%p</td></tr>
+                        <tr><th scope="row" class="px-4 py-2">ROAS</th><td class="px-4 py-2">121.92%</td><td class="px-4 py-2">128.72%</td><td class="px-4 py-2">+6.80%p</td></tr>
+                        <tr><th scope="row" class="px-4 py-2">상담 예약률</th><td class="px-4 py-2">19.49%</td><td class="px-4 py-2">21.17%</td><td class="px-4 py-2">+1.68%p</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <h4 class="mb-2 text-base font-bold text-slate-900">지점별 손익</h4>
+                    <ul class="list-disc space-y-2 pl-5 text-sm text-slate-700">
+                        <li><strong>일산</strong>은 9월 수익률 −7.63%에서 10월 9.28%, 11월 15.55%로 회복했습니다.</li>
+                        <li><strong>부산</strong>은 9월 약 686만 원 적자에서 10월 약 79만 원 흑자로 돌아섰고, 11월에는 운영을 종료했습니다.</li>
+                        <li><strong>부평</strong>은 이관 후 월평균 DB가 14.2%, 월평균 순수익이 37.1% 늘었습니다.</li>
+                    </ul>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <h4 class="mb-2 text-base font-bold text-slate-900">매체별 성과</h4>
+                    <ul class="list-disc space-y-2 pl-5 text-sm text-slate-700">
+                        <li><strong>Facebook</strong>은 월평균 지출이 약 30% 줄면서 월평균 순수익이 86.6% 늘었습니다.</li>
+                        <li><strong>TikTok</strong>은 CPA가 15.3% 줄었고, <strong>당근</strong>은 수익률이 −13.23%에서 32.16%로 회복했습니다.</li>
+                        <li><strong>GDN</strong>은 상담 예약률이 3.48%p, 내원율이 1.94%p 상승했습니다.</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -1250,21 +1283,22 @@
         new Chart(document.getElementById('chartPnL'), {
             type: 'bar',
             data: {
-                labels: ['9월 (개편 전)', '10월 (개편 후)'],
+                labels: ['7월', '8월', '9월', '10월', '11월'],
                 datasets: [
-                    { label: '광고비 지출 지수 (9월=100%)', data: [100, 61.5], backgroundColor: '#94a3b8', borderRadius: 5 },
-                    { label: '평균 CPA 지수 (9월=100%)', data: [100, 80.2], backgroundColor: '#1e3a8a', borderRadius: 5 }
+                    { label: '수익률 (%)', data: [29.79, 22.62, 0.24, 19.54, 25.60], backgroundColor: ['#94a3b8', '#94a3b8', '#94a3b8', '#1e3a8a', '#1e3a8a'], borderRadius: 5 }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    title: { display: true, text: '광고비 38.5% 절감 · CPA 19.8% 절감 · 영업이익률 20.98%p 개선, 흑자 전환', color: '#0f172a', font: { size: 13 } }
+                    title: { display: true, text: '2026년 월별 전체 수익률 (%)', color: '#0f172a', font: { size: 13 } },
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: ({ parsed }) => `수익률 ${parsed.y.toFixed(2)}%` } }
                 },
                 scales: {
                     x: { grid: { display: false } },
-                    y: { beginAtZero: true, max: 120, grid: lightGrid }
+                    y: { beginAtZero: true, max: 35, grid: lightGrid, ticks: { callback: value => value + '%' } }
                 }
             }
         });
