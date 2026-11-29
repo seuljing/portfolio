@@ -160,6 +160,13 @@
         .tech-badge { border: 1px solid var(--line); border-radius: 7px; background: #f8fafc; color: var(--body); transition: border-color .18s ease; }
         .tech-badge:hover { transform: none; border-color: #9db8e7; box-shadow: none; }
         .portfolio-main img { max-width: 100%; height: auto; }
+        .creative-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        @media (min-width: 540px) {
+            .creative-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (min-width: 768px) {
+            .creative-gallery { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+        }
         .portfolio-footer { padding: 32px 24px; border-top: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 14px; }
         @media (max-width: 760px) {
             .portfolio-hero { padding: 12px 20px 36px; }
@@ -550,7 +557,7 @@
             </div>
             <div class="mt-8 border-t border-slate-100 pt-6">
                 <h4 class="mb-3 text-base font-bold text-slate-900">영상 광고 썸네일</h4>
-                <ul class="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7 lg:gap-2">
+                <ul class="creative-gallery">
                     <li class="overflow-hidden rounded-lg border border-slate-200">
                         <img src="assets/6.영상/KakaoTalk_20261129_162447840.jpg" width="962" height="961" loading="lazy" decoding="async" alt="대전 시민 대상 한방 다이어트 광고" class="block w-full" />
                     </li>
