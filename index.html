@@ -635,7 +635,7 @@
                     </div>
                     <div>
                         <h4 class="mb-2 text-base font-bold text-emerald-700">10~11월 · 이관 후 직접 운영</h4>
-                        <p class="text-sm text-slate-700">이관 후 비용이 높거나 전환이 없는 캠페인에서 과하게 소진되던 광고비를 차단했습니다. 이후 지점·매체별 손익에 맞춰 예산을 재배분했습니다.</p>
+                        <p class="text-sm text-slate-700">이관 후 비용이 높거나 전환이 없는 캠페인에서 과하게 소진되던 광고비를 차단했습니다. 지점별 소구점을 파악해 광고 소재와 랜딩 페이지를 교체하고, 타깃 설정을 최적화했습니다. 이후 지점·매체별 손익에 맞춰 예산을 재배분했습니다.</p>
                     </div>
                     <div class="rounded-xl bg-emerald-50/70 p-5">
                         <h4 class="mb-1 text-sm font-bold text-slate-900">이관 전후 성과</h4>
@@ -732,7 +732,6 @@
                             <div class="relative h-[175px]">
                                 <canvas id="chartBusanProfit" role="img" aria-label="부산 손익은 9월 686만 원 적자, 10월 79만 원 흑자이며 11월에는 운영을 종료했습니다."></canvas>
                             </div>
-                            <p class="mt-1 text-xs text-slate-600">9월 −686만 원 · 10월 +79만 원 · <span class="rounded bg-slate-200 px-1.5 py-0.5 text-slate-600">11월 운영 종료</span></p>
                         </figure>
                         <figure class="pt-4">
                             <figcaption class="mb-1 text-sm font-bold text-slate-900">부평 · 이관 후 운영 성과</figcaption>
@@ -1466,12 +1465,23 @@
                 labels: ['9월', '10월', ['11월', '운영 종료']],
                 datasets: [{ label: '손익', data: [-686, 79, null], backgroundColor: ['#be123c', '#047857'], borderRadius: 5, maxBarThickness: 44 }]
             },
+            plugins: [{
+                id: 'busanClosedPeriod',
+                beforeDraw({ ctx, chartArea, scales: { x } }) {
+                    const { top, bottom, right } = chartArea;
+                    const left = (x.getPixelForValue(1) + x.getPixelForValue(2)) / 2;
+                    ctx.save();
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.fillRect(left, top, right - left, bottom - top);
+                    ctx.restore();
+                }
+            }],
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false }, tooltip: { callbacks: { label: ({ parsed }) => parsed.y + '만 원' } } },
                 scales: {
-                    x: { grid: { display: false }, ticks: { color: ({ index }) => index === 2 ? '#64748b' : '#334155' } },
+                    x: { grid: { display: false }, ticks: { color: '#334155', font: ({ index }) => ({ weight: index === 2 ? 'bold' : 'normal' }) } },
                     y: { min: -800, max: 200, ticks: { stepSize: 200, callback: value => value + '만' }, grid: { color: context => context.tick.value === 0 ? '#94a3b8' : '#e2e8f0' } }
                 }
             }
