@@ -318,6 +318,90 @@
             .portfolio-main > section > div.flex.items-center.justify-between > div { min-width: 0; }
             .portfolio-main h3 { min-width: 0; word-break: keep-all; }
         }
+        .smart-plus-comparison { display: contents; }
+        @page { size: A4 landscape; margin: 11mm 13mm; }
+        @media print {
+            html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            body.portfolio-page { background: #fff; font-size: 11pt; }
+            .portfolio-hero, .portfolio-main { width: 100%; max-width: none; margin: 0; padding: 0; }
+            .portfolio-hero { padding-bottom: 5mm; }
+            .portfolio-nav { min-height: 0; margin: 0 0 4mm; }
+            .portfolio-nav nav { display: none; }
+            .hero-layout { grid-template-columns: 1.1fr 1fr; gap: 6mm; }
+            .hero-copy h1 { font-size: 25pt; }
+            .portfolio-main > section { padding: 0; border: 0; break-before: page; }
+            .portfolio-main > .profile-intro { break-before: auto; padding-top: 5mm; }
+            .portfolio-main > section > :first-child { break-inside: avoid; break-after: avoid; margin-bottom: 3mm; }
+            .portfolio-main [class~="mt-8"], .portfolio-main [class~="mt-6"] { margin-top: 4mm; }
+            .portfolio-main [class~="mb-8"], .portfolio-main [class~="mb-6"] { margin-bottom: 4mm; }
+            .portfolio-main [class~="pt-8"], .portfolio-main [class~="pt-6"] { padding-top: 3mm; }
+            .portfolio-main [class~="grid"][class*="gap-"]:not(.project-work-chart) { gap: 3mm; }
+            .portfolio-main h2, .portfolio-main h3, .portfolio-main h4, .portfolio-main h5 { break-after: avoid; }
+            .portfolio-main .text-2xl { font-size: 18pt; }
+            .portfolio-main .text-sm, .portfolio-main .profile-focus p, .portfolio-main .profile-career-columns li { font-size: 10pt; line-height: 1.45; }
+            .portfolio-main .text-xs { font-size: 9pt; line-height: 1.4; }
+            .portfolio-main p, .portfolio-main li { orphans: 2; widows: 2; }
+            .portfolio-main figure, .portfolio-main article, .portfolio-main li, .portfolio-main table,
+            .portfolio-main [class~="grid"]:has(canvas, .print-chart-image), .profile-overview, .profile-career-columns {
+                break-inside: avoid;
+            }
+            .portfolio-main [class~="grid"]:has(canvas, .print-chart-image):has(figure) { break-inside: auto; }
+            .portfolio-main canvas { break-inside: avoid; }
+            .portfolio-main :is(div, figure)[class~="p-4"]:has(canvas, .print-chart-image) { padding: 2.5mm; }
+            .portfolio-main div:has(> canvas, > .print-chart-image) { max-height: none; min-height: 0; }
+            .portfolio-main div:has(> canvas) { height: 53mm; }
+            .portfolio-main div:has(> .print-chart-image) { height: auto; }
+            .portfolio-main .print-chart-image { display: block; width: 100%; height: auto; }
+            .portfolio-main [class~="md:grid-cols-2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .portfolio-main [class~="lg:grid-cols-2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .portfolio-main [class~="lg:col-span-2"] { grid-column: span 2 / span 2; break-inside: avoid; }
+            .portfolio-main [class~="lg:grid-cols-4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .portfolio-main [class~="md:grid-cols-3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .smart-plus-comparison {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: start;
+                gap: 5mm;
+                break-inside: avoid;
+            }
+            .smart-plus-comparison > .smart-plus-result {
+                display: flex;
+                flex-direction: column;
+                gap: 3mm;
+                margin: 0;
+                padding: 0;
+                border: 0;
+            }
+            .smart-plus-result > .smart-plus-chart { order: 1; }
+            .portfolio-main .smart-plus-result .smart-plus-chart > div:has(canvas) { height: 47mm; }
+            .portfolio-main :is(#chartIlsanMargin, #chartBusanProfit) { max-height: 43mm; }
+            .portfolio-main div:has(> :is(#chartIlsanMargin, #chartBusanProfit)) { height: 43mm; }
+            .portfolio-main figure img { max-height: 66mm; object-fit: contain; }
+            .portfolio-main figure [class*="aspect-"] { max-height: 68mm; }
+            .portfolio-main figcaption[class*="py-"] { padding-block: 1.5mm; }
+            .portfolio-main ul[class*="lg:grid-cols-7"] {
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+                gap: 2mm;
+            }
+            .portfolio-main .creative-gallery {
+                grid-template-columns: repeat(8, minmax(0, 1fr));
+                gap: 2mm;
+            }
+            #capabilities .media-logo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2mm; }
+            #capabilities .media-card { gap: 1mm; padding: 2mm; break-inside: avoid; }
+            #capabilities .media-card > div { height: 9mm; margin-bottom: 0; }
+            #capabilities .media-card img { max-height: 9mm; }
+            .portfolio-main ul[class*="lg:grid-cols-7"] img { max-height: 51mm; }
+            .profile-overview { grid-template-columns: 30mm minmax(0, 1fr); gap: 5mm; }
+            .profile-focus { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .profile-career-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #project-adtech > div:has(.project-work-legend) { break-inside: avoid; }
+            #project-adtech article, #project-adtech > div:has(.project-work-legend),
+            #project-adtech > div:last-child { padding: 3mm; }
+            #capabilities > [class~="p-6"] { padding: 3mm; }
+            #capabilities > :not(:first-child) { margin-top: 3mm; }
+            .portfolio-footer { padding: 2mm 0; margin-top: 2mm; break-inside: avoid; }
+        }
     </style>
 </head>
 <body class="portfolio-page">
@@ -526,34 +610,36 @@
                 </div>
             </div>
 
-            <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div class="space-y-2 rounded-xl bg-cyan-50/70 p-5">
-                    <h4 class="text-base font-bold text-slate-900">거점 지점 월간 성과 · 8월 대비 9월</h4>
-                    <p class="text-sm text-slate-700">월 DB는 8건에서 48건으로 6배 늘었고, CVR은 3.77%에서 7.04%로 상승했습니다. CPA는 53.2% 낮아졌고 수익률은 69%p 개선돼 흑자로 전환했습니다.</p>
-                    <p class="text-xs text-slate-600">9월 수치는 거점 지점 캠페인 합계입니다. 전환 스크립트 적용형과 랜딩 변경형이 주요 성과를 냈습니다.</p>
-                </div>
-                <div class="min-w-0 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                    <div class="relative h-[290px]">
-                        <canvas id="chartBusanSmart"></canvas>
+            <div class="smart-plus-comparison">
+                <div class="smart-plus-result mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <div class="space-y-2 rounded-xl bg-cyan-50/70 p-5">
+                        <h4 class="text-base font-bold text-slate-900">거점 지점 월간 성과 · 8월 대비 9월</h4>
+                        <p class="text-sm text-slate-700">월 DB는 8건에서 48건으로 6배 늘었고, CVR은 3.77%에서 7.04%로 상승했습니다. CPA는 53.2% 낮아졌고 수익률은 69%p 개선돼 흑자로 전환했습니다.</p>
+                        <p class="text-xs text-slate-600">9월 수치는 거점 지점 캠페인 합계입니다. 전환 스크립트 적용형과 랜딩 변경형이 주요 성과를 냈습니다.</p>
+                    </div>
+                    <div class="smart-plus-chart min-w-0 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                        <div class="relative h-[290px]">
+                            <canvas id="chartBusanSmart"></canvas>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-8 border-t border-slate-100">
-                <div class="min-w-0 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                    <div class="relative h-[280px]">
-                        <canvas id="chartSmartPlus"></canvas>
+                <div class="smart-plus-result grid grid-cols-1 md:grid-cols-2 gap-10 pt-8 border-t border-slate-100">
+                    <div class="smart-plus-chart min-w-0 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                        <div class="relative h-[280px]">
+                            <canvas id="chartSmartPlus"></canvas>
+                        </div>
                     </div>
-                </div>
-                <div class="space-y-5">
-                    <div>
-                        <h4 class="text-base font-bold text-cyan-700 mb-2">Phase 2 · 수도권 치과 지점 1:1 대조 테스트</h4>
-                        <p class="text-slate-600 text-sm">2026년 11월 13~19일, 같은 지점에서 수동(TT)과 Smart+를 1:1로 비교해 지점 단위의 효율을 확인했습니다.</p>
-                    </div>
-                    <div class="bg-emerald-50/70 p-5 rounded-xl  space-y-1.5">
-                        <h4 class="font-bold text-slate-900 text-sm">대조 테스트 결과와 운영 판단</h4>
-                        <p class="text-sm text-slate-700">수익률은 기존 수동 세팅과 비슷한 수준(차이 0.2%p 이내)을 유지하면서 주간 DB는 2.3배 늘었습니다(+133%).</p>
-                        <p class="text-xs text-slate-600">지점별 데이터 규모와 소재 적합도 차이를 확인했습니다. 검증된 지점은 Smart+를 주력으로 유지하고, 초기 효율이 낮은 지점은 소재 교체나 수동 전환을 검토할 근거를 마련했습니다.</p>
+                    <div class="space-y-5">
+                        <div>
+                            <h4 class="text-base font-bold text-cyan-700 mb-2">Phase 2 · 수도권 치과 지점 1:1 대조 테스트</h4>
+                            <p class="text-slate-600 text-sm">2026년 11월 13~19일, 같은 지점에서 수동(TT)과 Smart+를 1:1로 비교해 지점 단위의 효율을 확인했습니다.</p>
+                        </div>
+                        <div class="bg-emerald-50/70 p-5 rounded-xl  space-y-1.5">
+                            <h4 class="font-bold text-slate-900 text-sm">대조 테스트 결과와 운영 판단</h4>
+                            <p class="text-sm text-slate-700">수익률은 기존 수동 세팅과 비슷한 수준(차이 0.2%p 이내)을 유지하면서 주간 DB는 2.3배 늘었습니다(+133%).</p>
+                            <p class="text-xs text-slate-600">지점별 데이터 규모와 소재 적합도 차이를 확인했습니다. 검증된 지점은 Smart+를 주력으로 유지하고, 초기 효율이 낮은 지점은 소재 교체나 수동 전환을 검토할 근거를 마련했습니다.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -987,14 +1073,18 @@
             </div>
         </section>
 
-        <!-- Project 8: Full-Page Category Landing Page Design Portfolio -->
+        <!-- Project 8: Landing Page Planning & CRO -->
         <section class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                 <div>
-                    <h3 class="text-2xl font-bold project-title">08. 업종별 랜딩 페이지 디자인 120건 이상</h3>
-                    <p class="project-summary text-slate-500 text-xs mt-1">다이어트·헬스케어 60건 이상, 의료·임플란트 50건 이상의 랜딩 페이지를 업종에 맞춰 설계했습니다.</p>
+                    <h3 class="text-2xl font-bold project-title">08. 업종별 랜딩 페이지 기획 및 전환율(CRO) 고도화</h3>
+                    <p class="project-summary">다이어트·헬스케어와 의료·임플란트 업종에 맞춰 누적 150건 이상의 랜딩 페이지를 기획하고, 성과 데이터를 바탕으로 랜딩 페이지를 개선했습니다.</p>
+                    <p class="mt-3 inline-flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-xs text-slate-700">
+                        <strong class="text-blue-800">분기 평균 30건 운영</strong>
+                        <span>신규 기획 20건 · 랜딩 고도화 10건</span>
+                    </p>
                 </div>
-                <span class="project-category">랜딩 디자인</span>
+                <span class="project-category">랜딩 기획 · CRO</span>
             </div>
             <div class="space-y-3">
                 <h4 class="text-base font-bold text-slate-900">다이어트·헬스케어</h4>
@@ -1188,7 +1278,7 @@
                     <span class="text-xl"></span>
                     <h3 class="font-bold text-sky-700 text-base">광고 매체와 DSP (직접 설정·운영)</h3>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="media-logo-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="media-card flex-col justify-center text-center py-5 px-4">
                         <div class="h-12 flex items-center justify-center mb-1.5">
                             <img src="assets/google-ads-logo.png" alt="Google Ads" class="max-h-11 object-contain" />
@@ -1337,7 +1427,7 @@
         const linePointLabelPlugin = {
             id: 'linePointLabelPlugin',
             afterDatasetsDraw(chart) {
-                const { ctx } = chart;
+                const { ctx, chartArea } = chart;
                 chart.data.datasets.forEach((dataset, datasetIndex) => {
                     if (dataset.type !== 'line' || !dataset.pointLabels) return;
                     const meta = chart.getDatasetMeta(datasetIndex);
@@ -1349,9 +1439,11 @@
                     ctx.textBaseline = 'bottom';
                     meta.data.forEach((point, index) => {
                         const labelText = dataset.pointLabels[index];
-                        if (labelText) {
-                            ctx.fillText(labelText, point.x, point.y - 10);
-                        }
+                        if (!labelText || !Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
+                        const halfWidth = ctx.measureText(labelText).width / 2;
+                        const x = Math.max(chartArea.left + halfWidth, Math.min(point.x, chartArea.right - halfWidth));
+                        const y = point.y - 10 < chartArea.top + 12 ? point.y + 24 : point.y - 10;
+                        ctx.fillText(labelText, x, y);
                     });
                     ctx.restore();
                 });
