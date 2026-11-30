@@ -255,30 +255,27 @@
         .portfolio-main > section { margin: 0; padding: 40px 0 48px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
         .portfolio-main h3 { font-weight: 600; }
         .portfolio-main h3.project-title { color: var(--blue); }
-        .project-work-donut {
-            display: grid;
-            place-items: center;
-            width: 180px;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: conic-gradient(#1d4ed8 0 35.3%, #4676b6 35.3% 58.8%, #87a7ce 58.8% 91.6%, #c1cfe1 91.6%);
+        #project-adtech {
+            --work-api: var(--blue);
+            --work-qa: #5b83b6;
+            --work-admin: #2f619c;
+            --work-monitoring: #a6bbd4;
         }
-        .project-work-donut > div {
+        #project-adtech .work-api { --work-color: var(--work-api); }
+        #project-adtech .work-qa { --work-color: var(--work-qa); }
+        #project-adtech .work-admin { --work-color: var(--work-admin); }
+        #project-adtech .work-monitoring { --work-color: var(--work-monitoring); }
+        .project-work-chart {
             display: grid;
-            place-content: center;
-            width: 72%;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: var(--surface);
-            text-align: center;
+            gap: 2px;
+            height: 14px;
+            overflow: hidden;
+            border-radius: 4px;
         }
-        .project-work-donut strong { color: var(--ink); font-size: 24px; line-height: 1.2; }
-        .project-work-donut span { color: var(--muted); font-size: 12px; }
-        .project-work-share { display: flex; align-items: center; gap: 6px; color: var(--body); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-        .project-work-share span { width: 9px; height: 9px; border-radius: 50%; background: #1d4ed8; }
-        #project-adtech article:nth-child(2) .project-work-share span { background: #4676b6; }
-        #project-adtech article:nth-child(3) .project-work-share span { background: #87a7ce; }
-        #project-adtech article:nth-child(4) .project-work-share span { background: #c1cfe1; }
+        .project-work-chart span, .project-work-dot { background: var(--work-color); }
+        .project-work-dot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; }
+        .project-work-legend strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
         .portfolio-main h4, .portfolio-main .font-bold { font-weight: 600; }
         .portfolio-main .text-2xl { font-size: clamp(20px, 2.2vw, 26px); }
         .portfolio-main > section.rounded-2xl { border-radius: 0; }
@@ -1102,23 +1099,32 @@
                 </div>
                 <span class="project-category">운영 자동화 · QA</span>
             </div>
-            <div class="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-l-2 border-blue-700 pl-4">
-                <p class="text-sm font-semibold text-slate-700">수기 전처리 시간</p>
-                <p class="text-xl font-bold text-blue-800">주 6시간 → 2시간</p>
-                <p class="text-sm font-semibold text-emerald-700">66% 감소</p>
-            </div>
-            <figure class="mb-6 grid justify-items-center gap-3">
-                <figcaption class="text-sm font-semibold text-slate-700">완료 티켓의 업무 영역별 비중</figcaption>
-                <div class="project-work-donut" aria-hidden="true">
-                    <div><strong>100%</strong><span>완료 티켓 전체</span></div>
+            <div class="mb-6 grid gap-5 rounded-xl border border-slate-200 bg-slate-50 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-center md:gap-6">
+                <div class="border-l-2 border-blue-700 pl-4">
+                    <p class="text-sm font-semibold text-slate-700">수기 전처리 시간</p>
+                    <p class="mt-1 text-xl font-bold text-blue-800">주 6시간 → 2시간</p>
+                    <p class="mt-1 text-sm font-semibold text-emerald-700">66% 감소</p>
                 </div>
-            </figure>
+                <figure class="grid min-w-0 gap-3">
+                    <figcaption class="text-sm font-semibold text-slate-700">완료 티켓의 업무 영역별 비중</figcaption>
+                    <div class="project-work-chart" style="grid-template-columns: 35.3fr 23.5fr 32.8fr 8.4fr" aria-hidden="true">
+                        <span class="work-api"></span>
+                        <span class="work-qa"></span>
+                        <span class="work-admin"></span>
+                        <span class="work-monitoring"></span>
+                    </div>
+                    <ul class="project-work-legend grid gap-x-5 gap-y-2 text-xs text-slate-700 sm:grid-cols-2">
+                        <li class="flex items-baseline gap-2"><span class="project-work-dot work-api" aria-hidden="true"></span><span class="grow">매체 API·비용 리포트</span><strong>35.3%</strong></li>
+                        <li class="flex items-baseline gap-2"><span class="project-work-dot work-qa" aria-hidden="true"></span><span class="grow">DB·트래킹 QA</span><strong>23.5%</strong></li>
+                        <li class="flex items-baseline gap-2"><span class="project-work-dot work-admin" aria-hidden="true"></span><span class="grow">사내 어드민·운영 화면</span><strong>32.8%</strong></li>
+                        <li class="flex items-baseline gap-2"><span class="project-work-dot work-monitoring" aria-hidden="true"></span><span class="grow">도메인·장애 모니터링</span><strong>8.4%</strong></li>
+                    </ul>
+                </figure>
+            </div>
+
             <div class="grid gap-4 md:grid-cols-2">
                 <article class="grid content-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                    <div class="flex items-start justify-between gap-3">
-                        <h4 class="text-base font-bold">매체 API 연동 · 비용 리포트 자동화</h4>
-                        <p class="project-work-share"><span aria-hidden="true"></span>35.3%</p>
-                    </div>
+                    <h4 class="flex items-baseline gap-2 text-base font-bold"><span class="project-work-dot work-api" aria-hidden="true"></span><span>매체 API 연동 · 비용 리포트 자동화</span></h4>
                     <div>
                         <p class="text-sm text-slate-700">Meta·TikTok·GDN 등의 광고비와 캠페인 데이터를 사내 어드민에 연결하기 위한 요구사항을 정리했습니다.</p>
                         <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
@@ -1128,10 +1134,7 @@
                     </div>
                 </article>
                 <article class="grid content-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                    <div class="flex items-start justify-between gap-3">
-                        <h4 class="text-base font-bold">DB 정합성 · 트래킹 QA</h4>
-                        <p class="project-work-share"><span aria-hidden="true"></span>23.5%</p>
-                    </div>
+                    <h4 class="flex items-baseline gap-2 text-base font-bold"><span class="project-work-dot work-qa" aria-hidden="true"></span><span>DB 정합성 · 트래킹 QA</span></h4>
                     <div>
                         <p class="text-sm font-semibold text-slate-900">중복·누락·전환 오류 검증</p>
                         <p class="mt-2 text-sm text-slate-700">광고주별 사전 중복 확인부터 매체로 전송되는 전환 신호까지 점검했습니다.</p>
@@ -1142,10 +1145,7 @@
                     </div>
                 </article>
                 <article class="grid content-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                    <div class="flex items-start justify-between gap-3">
-                        <h4 class="text-base font-bold">사내 어드민 · 운영 화면 개선</h4>
-                        <p class="project-work-share"><span aria-hidden="true"></span>32.8%</p>
-                    </div>
+                    <h4 class="flex items-baseline gap-2 text-base font-bold"><span class="project-work-dot work-admin" aria-hidden="true"></span><span>사내 어드민 · 운영 화면 개선</span></h4>
                     <div>
                         <p class="text-sm font-semibold text-slate-900">반복 작업을 어드민에서 일괄 처리</p>
                         <p class="mt-2 text-sm text-slate-700">이벤트 목록에서 자주 반복하던 작업을 정리해 운영 화면에 필요한 기능을 구체화했습니다.</p>
@@ -1156,10 +1156,7 @@
                     </div>
                 </article>
                 <article class="grid content-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                    <div class="flex items-start justify-between gap-3">
-                        <h4 class="text-base font-bold">도메인 · SSL/DNS · 장애 모니터링</h4>
-                        <p class="project-work-share"><span aria-hidden="true"></span>8.4%</p>
-                    </div>
+                    <h4 class="flex items-baseline gap-2 text-base font-bold"><span class="project-work-dot work-monitoring" aria-hidden="true"></span><span>도메인 · SSL/DNS · 장애 모니터링</span></h4>
                     <div>
                         <p class="text-sm font-semibold text-slate-900">장애 조건 자동 감지·알림</p>
                         <p class="mt-2 text-sm text-slate-700">광고명과 실제 랜딩 URL의 이벤트 번호나 사이트 ID가 어긋날 때 알림을 보내도록 개발팀과 감지 조건을 설계했습니다.</p>
