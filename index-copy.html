@@ -64,15 +64,16 @@
         .projects-heading { display: flex; align-items: center; gap: 14px; }
         .projects-heading::before { width: 10px; height: 34px; background: var(--blue, #1d4ed8); content: ""; flex: none; }
         .hero-emphasis { color: var(--blue-dark, #173b75); font-weight: 800; }
-        .hero-proof { padding: 28px; }
-        .proof-heading { font-size: 15px; line-height: 1.4; letter-spacing: .02em; margin: 0 0 14px; }
-        .proof-featured { padding: 24px 24px 24px 28px !important; background: var(--blue-soft, #edf4ff); border-top: none !important; border-radius: 10px; overflow: hidden; }
-        .proof-featured::before { top: 0 !important; bottom: 0 !important; left: 0; width: 4px !important; border-radius: 10px 0 0 10px; background: var(--blue, #1d4ed8) !important; }
-        .proof-label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1.4; color: var(--ink, #172b4d); }
+        /* 핵심 성과 카드: 제목·라벨·숫자·설명의 왼쪽 기준선을 하나로 통일 */
+        .hero-proof { box-sizing: border-box; padding: 28px !important; }
+        .proof-heading { font-size: 15px; line-height: 1.4; letter-spacing: .02em; margin: 0 0 18px !important; }
+        .proof-featured { position: relative; box-sizing: border-box; margin: 0 !important; padding: 22px 24px !important; background: var(--blue-soft, #edf4ff); border: none !important; border-radius: 10px; }
+        .proof-featured::before { content: none !important; display: none !important; }
+        .proof-label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 !important; font-size: 14px; line-height: 1.4; color: var(--ink, #172b4d); }
         .proof-label span:first-child { font-size: 17px; font-weight: 800; }
-        .proof-values { display: flex; align-items: baseline; font-size: 26px; line-height: 1.1; margin-top: 14px; gap: 12px; }
-        .proof-values strong { font-size: clamp(44px, 4vw, 58px); line-height: 1.05; letter-spacing: -.04em; }
-        .proof-featured p { font-size: 13px; line-height: 1.6; margin-top: 10px !important; }
+        .proof-values { display: flex; align-items: baseline; font-size: 26px; line-height: 1; margin: 16px 0 0 !important; gap: 12px; font-variant-numeric: tabular-nums; }
+        .proof-values strong { font-size: clamp(44px, 4vw, 58px); line-height: 1; letter-spacing: -.04em; }
+        .proof-featured p { font-size: 13px; line-height: 1.6; margin: 14px 0 0 !important; word-break: keep-all; }
         @media (max-width: 640px) {
             .proof-values { font-size: 20px; }
             .proof-values strong { font-size: 42px; }
