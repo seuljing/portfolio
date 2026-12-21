@@ -180,8 +180,8 @@
                 datasets: [{
                     type: 'line',
                     label: '수익률',
-                    data: [1.49, 10.93, 17.31],
-                    pointLabels: ['1.49%', '10.93%', '17.31%'],
+                    data: [-6.79, 10.24, 17.43],
+                    pointLabels: ['-6.79%', '10.24%', '17.43%'],
                     borderColor: '#047857',
                     borderWidth: 3,
                     pointRadius: 5,
