@@ -176,26 +176,28 @@
         new Chart(document.getElementById('chartIlsanMargin'), {
             type: 'line',
             data: {
-                labels: ['9월', '10월', '11월'],
+                labels: ['9월', '10월', '11월', ['12월', '중간*']],
                 datasets: [{
                     type: 'line',
                     label: '수익률',
-                    data: [-6.79, 10.24, 17.43],
-                    pointLabels: ['-6.79%', '10.24%', '17.43%'],
+                    data: [-6.79, 10.24, 17.43, 50.3],
+                    pointLabels: ['-6.79%', '10.24%', '17.43%', '50.3%'],
                     borderColor: '#047857',
                     borderWidth: 3,
                     pointRadius: 5,
-                    pointBackgroundColor: ['#047857', '#047857', '#047857'],
-                    pointBorderWidth: 0
+                    pointBackgroundColor: ['#047857', '#047857', '#047857', '#ffffff'],
+                    pointBorderColor: ['#047857', '#047857', '#047857', '#047857'],
+                    segment: { borderDash: ctx => ctx.p1DataIndex === 3 ? [5, 5] : undefined },
+                    pointBorderWidth: [0, 0, 0, 3]
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false }, tooltip: { callbacks: { label: ({ parsed }) => parsed.y.toFixed(2) + '%' } } },
+                plugins: { legend: { display: false }, tooltip: { callbacks: { label: ({ parsed, dataIndex }) => dataIndex === 3 ? `12월 중간(일산점 단독, 12/01~12/20) 수익률 ${parsed.y.toFixed(1)}%` : parsed.y.toFixed(2) + '%' } } },
                 scales: {
                     x: { offset: true, grid: { display: false } },
-                    y: { min: -10, max: 25, ticks: { stepSize: 10, callback: value => value + '%' }, grid: { color: context => context.tick.value === 0 ? '#94a3b8' : '#e2e8f0' } }
+                    y: { min: -10, max: 60, ticks: { stepSize: 10, callback: value => value + '%' }, grid: { color: context => context.tick.value === 0 ? '#94a3b8' : '#e2e8f0' } }
                 }
             }
         });
