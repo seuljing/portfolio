@@ -153,9 +153,9 @@
         new Chart(document.getElementById('chartPnL'), {
             type: 'bar',
             data: {
-                labels: ['7월', '8월', '9월', '10월', '11월'],
+                labels: ['7월', '8월', '9월', '10월', '11월', ['12월', '중간*']],
                 datasets: [
-                    { label: '수익률 (%)', data: [29.27, 21.35, -0.09, 19.40, 26.92], backgroundColor: ['#94a3b8', '#94a3b8', '#94a3b8', '#1e3a8a', '#1e3a8a'], borderRadius: 5 }
+                    { label: '수익률 (%)', data: [29.27, 21.35, -0.09, 19.40, 26.92, 50.3], backgroundColor: ['#94a3b8', '#94a3b8', '#94a3b8', '#1e3a8a', '#1e3a8a', 'rgba(30,58,138,0.28)'], borderColor: ['#94a3b8', '#94a3b8', '#94a3b8', '#1e3a8a', '#1e3a8a', '#1e3a8a'], borderWidth: [0, 0, 0, 0, 0, 2], borderDash: [0, 0, 0, 0, 0, 5], borderRadius: 5 }
                 ]
             },
             options: {
@@ -164,11 +164,11 @@
                 plugins: {
                     title: { display: true, text: '2026년 월별 전체 수익률 (%)', color: '#0f172a', font: { size: 13 } },
                     legend: { display: false },
-                    tooltip: { callbacks: { label: ({ parsed }) => `수익률 ${parsed.y.toFixed(2)}%` } }
+                    tooltip: { callbacks: { label: ({ parsed, dataIndex }) => dataIndex === 5 ? `12월 중간(일산점 단독, 12/01~12/20) 수익률 ${parsed.y.toFixed(1)}%` : `수익률 ${parsed.y.toFixed(2)}%` } }
                 },
                 scales: {
                     x: { grid: { display: false } },
-                    y: { min: -5, max: 35, grid: lightGrid, ticks: { callback: value => value + '%' } }
+                    y: { min: -5, max: 55, grid: lightGrid, ticks: { callback: value => value + '%' } }
                 }
             }
         });
