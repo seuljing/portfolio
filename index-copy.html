@@ -23,6 +23,61 @@
             .portfolio-main > section#projects { margin-top: 48px; }
             .projects-heading { margin-bottom: 28px; }
         }
+
+        /* 05 장표 가독성: 선 대신 여백, 강조 숫자·라벨 확대 (내용·숫자 변경 없음) */
+        #project-05 { padding: 44px; letter-spacing: -.02em; }
+        #project-05 h3.project-title { font-size: 30px; line-height: 1.25; }
+        #project-05 .project-summary { font-size: 14px; line-height: 1.65; margin-top: 8px; }
+        #project-05 h4 { font-size: 18px; line-height: 1.4; margin-bottom: 14px; }
+        #project-05 h5 { font-size: 16px; margin-bottom: 18px; }
+        #project-05 .text-sm { font-size: 15px; line-height: 1.75; }
+        #project-05 .text-xs { font-size: 13px; line-height: 1.6; }
+        #project-05 > .grid { gap: 36px; }
+        #project-05 .rounded-xl, #project-05 .rounded-lg { border-color: transparent !important; box-shadow: none; }
+        #project-05 .rounded-xl { padding: 26px; }
+        #project-05 .rounded-lg { padding: 22px; }
+        #project-05 .divide-y > * { border-top-color: transparent !important; }
+        #project-05 .divide-y > figure { padding-top: 26px; padding-bottom: 26px; }
+        #project-05 .divide-y > figure:first-child { padding-top: 4px; }
+        #project-05 figcaption { font-size: 14px; margin-bottom: 12px; }
+        #project-05 figcaption strong { font-size: 21px; letter-spacing: -.03em; }
+        #project-05 .metric-comparison-horizontal { gap: 10px 14px; font-size: 14px; }
+        #project-05 .metric-comparison-horizontal .metric-comparison-bar { height: 13px; border-radius: 6px; }
+        #project-05 .metric-comparison-pair { font-size: 14px; gap: 18px; }
+        #project-05 .metric-comparison-column { border-bottom: none; min-height: 132px; gap: 8px; }
+        #project-05 .space-y-4 > * + * { margin-top: 26px; }
+        #project-05 .space-y-3 > * + * { margin-top: 20px; }
+        #project-05 ul.grid { gap: 18px; }
+        #project-05 ul.grid li p.text-xl { font-size: 30px; line-height: 1.2; margin: 6px 0; letter-spacing: -.03em; }
+        #project-05 ul.grid li p.text-lg { font-size: 23px; line-height: 1.25; margin: 6px 0; letter-spacing: -.03em; }
+        @media (max-width: 640px) {
+            #project-05 { padding: 26px 20px; }
+            #project-05 h3.project-title { font-size: 24px; }
+            #project-05 .rounded-xl { padding: 20px 16px; }
+            #project-05 .rounded-lg { padding: 18px 14px; }
+            #project-05 > .grid { gap: 26px; }
+        }
+
+        /* 히어로: 브랜드·프로젝트 장식 교체, 실예약률 강조 */
+        .portfolio-brand { align-items: center; letter-spacing: -.02em; }
+        .portfolio-brand::before { width: 10px; height: 10px; background: var(--blue, #1d4ed8); content: ""; flex: none; }
+        .projects-heading { display: flex; align-items: center; gap: 14px; }
+        .projects-heading::before { width: 10px; height: 34px; background: var(--blue, #1d4ed8); content: ""; flex: none; }
+        .hero-emphasis { color: var(--blue-dark, #173b75); font-weight: 800; }
+        .hero-proof { padding: 30px; }
+        .proof-heading { font-size: 15px; letter-spacing: .02em; margin-bottom: 10px; }
+        .proof-featured { padding: 22px 20px 22px 24px !important; background: var(--blue-soft, #edf4ff); border-top: none !important; border-radius: 10px; }
+        .proof-featured::before { top: 22px !important; bottom: 22px !important; left: 0; width: 4px !important; background: var(--blue, #1d4ed8) !important; }
+        .proof-label { font-size: 14px; color: var(--ink, #172b4d); }
+        .proof-label span:first-child { font-size: 17px; font-weight: 800; }
+        .proof-values { font-size: 26px; margin-top: 12px; gap: 14px; }
+        .proof-values strong { font-size: clamp(44px, 4vw, 58px); line-height: 1.05; letter-spacing: -.04em; }
+        .proof-featured p { font-size: 13px; margin-top: 12px !important; }
+        @media (max-width: 640px) {
+            .proof-values { font-size: 20px; }
+            .proof-values strong { font-size: 42px; }
+            .projects-heading::before { height: 28px; }
+        }
     </style>
 </head>
 <body class="portfolio-page">
@@ -39,7 +94,7 @@
         <div class="hero-copy">
             <p class="hero-kicker">마케팅 운영 · 성과 개선</p>
             <h1>캠페인 손익을 개선하고,<br><span>팀이 계속 쓸 운영 기준을 만듭니다.</span></h1>
-            <p class="hero-intro">CPA와 실예약률을 함께 보며 캠페인을 운영하고, 반복 업무는 자동화해 왔습니다.</p>
+            <p class="hero-intro">CPA와 <strong class="hero-emphasis">실예약률</strong>을 함께 보며 캠페인을 운영하고, 반복 업무는 자동화해 왔습니다.</p>
             <a class="hero-primary" href="#project-05">대표 프로젝트 보기 <span aria-hidden="true">↗</span></a>
         </div>
         <aside class="hero-proof" aria-label="대표 성과">
@@ -48,10 +103,6 @@
                 <div class="proof-label"><span>GDN 실예약률</span><span>2025.10–11</span></div>
                 <div class="proof-values"><span>20.08%</span><i aria-hidden="true">→</i><strong>40.79%</strong></div>
                 <p>가격 할인 랜딩(표본 200건 이상)과 남성 타깃 랜딩(100건 이상) 비교</p>
-            </div>
-            <div class="proof-secondary">
-                <div><span>Smart+ CPA</span><strong>53.2% 절감</strong><small>월 DB 8건 → 48건</small></div>
-                <div><span>주간 정산·데이터 전처리</span><strong>6h → 2h</strong><small>작업 시간 약 67% 단축</small></div>
             </div>
         </aside>
     </div>
@@ -1053,5 +1104,25 @@
     </footer>
 
     <script src="assets/js/main-copy.js"></script>
+
+    <script>
+        // 05 차트 라벨 확대 (데이터·숫자 변경 없음)
+        ['chartPnL', 'chartIlsanMargin', 'chartBusanProfit'].forEach(function (id) {
+            var el = document.getElementById(id);
+            var chart = el && window.Chart && Chart.getChart(el);
+            if (!chart) return;
+            if (chart.options.plugins && chart.options.plugins.title) {
+                chart.options.plugins.title.font = { size: 16, weight: 'bold' };
+                chart.options.plugins.title.padding = { top: 4, bottom: 16 };
+            }
+            ['x', 'y'].forEach(function (axis) {
+                var scale = chart.options.scales && chart.options.scales[axis];
+                if (!scale) return;
+                scale.ticks = Object.assign({}, scale.ticks, { font: { size: 14 }, color: '#334155', padding: 8 });
+                if (scale.grid) scale.grid.color = '#eef2f7';
+            });
+            chart.update();
+        });
+    </script>
 </body>
 </html>
