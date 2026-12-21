@@ -10,6 +10,20 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* 구간 분할: 자기소개 / 도구 / 프로젝트 시작을 명확히 구분 */
+        .portfolio-main > section#about { padding-bottom: 56px; border-bottom: 2px solid var(--line); }
+        .portfolio-main > section#capabilities { margin-top: 56px; padding-bottom: 56px; border-bottom: 2px solid var(--line); }
+        .portfolio-main > section#projects { margin-top: 64px; }
+        .projects-heading { margin: 0 0 36px; padding-bottom: 20px; border-bottom: 2px solid var(--ink, #1e293b); }
+        .projects-heading h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -.03em; }
+        @media (max-width: 640px) {
+            .portfolio-main > section#about, .portfolio-main > section#capabilities { padding-bottom: 40px; }
+            .portfolio-main > section#capabilities { margin-top: 40px; }
+            .portfolio-main > section#projects { margin-top: 48px; }
+            .projects-heading { margin-bottom: 28px; }
+        }
+    </style>
 </head>
 <body class="portfolio-page">
     <header class="portfolio-hero" id="top">
@@ -254,7 +268,10 @@
         </section>
 
         <!-- Project 1: Full-Funnel Optimization -->
-        <section id="projects" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90">
+        <section id="projects" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/90" aria-labelledby="projects-title">
+            <div class="projects-heading">
+                <h2 id="projects-title">프로젝트</h2>
+            </div>
             <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-8">
                 <div>
                     <h3 class="text-2xl font-bold project-title">01. 타깃별 랜딩 테스트로 실예약률 개선</h3>
